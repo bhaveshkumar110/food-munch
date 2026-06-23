@@ -1,0 +1,711 @@
+:root{
+    --gold: #D4AF37;
+    --dark: #111111;
+    --charcoal: #1E1E1E;
+    --cream: #F8F5F0;
+    --white: #FFFFFF;
+}
+
+/* =========================
+   GLOBAL SETTINGS
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow-x:hidden;
+    font-family:Roboto,sans-serif;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 5%;
+    background:#fff;
+    /* background-color: var(--dark); */
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+}
+
+.logo img{
+    width:80px;
+    height:auto;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    /* color:#1f2937; */
+     color: var(--white);
+    font-size:16px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    /* color:#d0b200; */
+     color: var(--gold);
+}
+
+/* Logo */
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo img{
+    width:65px;
+    height:auto;
+}
+
+.logo h2{
+    color:#d0b200;
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* Links */
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#1f2937;
+    font-size:16px;
+    font-weight:500;
+    position:relative;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#14bfab;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0;
+    height:2px;
+    background:#14bfab;;
+    transition:0.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* Button */
+
+.nav-btn{
+    background:linear-gradient(#d0b200,#a58d00);
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.nav-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(208,178,0,0.4);
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+        padding:15px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+
+    .logo h2{
+        font-size:22px;
+    }
+
+    .nav-links a{
+        font-size:14px;
+    }
+
+    .nav-btn{
+        padding:10px 20px;
+    }
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+
+
+/* Hero Section */
+
+.banner-section-bg-container{
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.55)
+    ),
+    url("asserts/banner.jpg");
+
+    background-size:cover;
+    background-position:center;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    position:relative;
+}
+
+/* Royal Glass Card */
+
+.banner-content{
+    background:rgba(255,255,255,0.08);
+    /* backdrop-filter:blur(10px); */
+
+    border:1px solid rgba(212,175,55,0.4);
+
+    padding:50px;
+    border-radius:25px;
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.4);
+
+    max-width:800px;
+}
+
+/* Heading */
+
+.banner-headding{
+    color:white;
+    font-size:70px;
+    font-weight:700;
+    margin-bottom:20px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+/* Subtitle */
+
+.banner-caption{
+    color:#e5e5e5;
+    font-size:28px;
+    margin-bottom:35px;
+}
+
+/* Button */
+
+.custom-button{
+    background:linear-gradient(
+        135deg,
+        #D4AF37,
+        #F4E27A
+    );
+
+    color:#111;
+    border:none;
+
+    width:160px;
+    height:55px;
+
+    border-radius:40px;
+    font-weight:600;
+
+    transition:0.4s;
+}
+
+.custom-button:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(212,175,55,0.5);
+}
+
+/* Outline Button */
+
+.custom-outline-button{
+    width:160px;
+    height:55px;
+
+    background:transparent;
+    color:var(--gold);
+
+    border:2px solid var(--gold);
+    border-radius:40px;
+
+    font-weight:600;
+    transition:0.4s;
+}
+
+.custom-outline-button:hover{
+    background:var(--gold);
+    color:#111;
+    transform:translateY(-5px);
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .banner-content{
+        padding:30px;
+        margin:20px;
+    }
+
+    .banner-headding{
+        font-size:38px;
+    }
+
+    .banner-caption{
+        font-size:18px;
+    }
+
+    .custom-button,
+    .custom-outline-button{
+        width:130px;
+        height:48px;
+    }
+}
+
+
+/* =========================
+   WCU CARDS
+========================= */
+
+.wcu-card{
+    background:white;
+    text-align:center;
+    border-radius:16px;
+    border:1px solid #e5eaf4;
+    transition:.4s;
+    height:100%;
+}
+
+.wcu-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.wcu-card-img{
+    width:90px;
+    height:90px;
+}
+#banner{
+    color: white;
+}
+
+/* =========================
+   MENU SECTION
+========================= */
+.menu-item-card{
+    background:#fff;
+    border-radius:18px;
+    padding:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    transition:1s;
+    overflow:hidden;
+}
+
+.menu-item-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.menu-item-image{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.menu-card-title{
+    font-size:28px;
+    font-weight:500;
+    color:#323f4b;
+    margin-top:18px;
+    margin-bottom:10px;
+}
+
+.view-all{
+    text-decoration:none;
+    color:#d0b200;
+    font-size:18px;
+    font-weight:500;
+}
+
+
+/* =========================
+   IMAGES
+========================= */
+
+.healthy-food-section-img,
+.delivery-and-payment-section-img{
+    border-radius: 10px;
+}
+
+.healthy-food-section-img,
+.delivery-and-payment-section-img,
+.gift-img,
+.footer-logo{
+    max-width:100%;
+    height:auto;
+
+}
+
+.gift-img{
+    animation:float 3s infinite ease-in-out;
+}
+.banner-headding,
+.menu-section-heading,
+.gift-heading{
+    color: var(--charcoal);
+}
+
+.payment-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            font-size: 2.5rem;
+            color: #1f67ed;
+        }
+
+        .payment-icons i {
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .payment-icons i:hover {
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+/* =========================
+   GIFT SECTION
+========================= */
+
+.gift-section{
+    /* background:#f8e9a1; */
+    background-color: var(--cream);
+    padding:80px 0;
+}
+
+.gift-heading{
+    color:#183b56;
+    font-size:42px;
+    font-weight:bold;
+}
+
+.gift-text{
+    color:#5a7184;
+    font-size:22px;
+}
+
+.gift-btn{
+    background:#d0b200;
+    color:white;
+    border:none;
+    padding:15px 35px;
+    border-radius:12px;
+    transition:.4s;
+}
+
+.gift-btn:hover{
+    transform:scale(1.05);
+}
+
+/* =========================
+   FOLLOW US
+========================= */
+
+.follow-section{
+    padding:80px 0;
+    background:white;
+}
+
+.follow-heading{
+    color:#183b56;
+    font-size:50px;
+    font-weight:bold;
+}
+
+.social-icons{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.icon-box{
+    width:90px;
+    height:90px;
+    background:#faf7e8;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    color:#d0b200;
+    transition:.5s;
+}
+
+.icon-box:hover{
+    transform:translateY(-10px) rotate(360deg);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer-section{
+    /* background:#0d2436; */
+    background-color: var(--dark);
+    padding:60px 20px;
+}
+
+.footer-logo{
+    width:100px;
+}
+
+.footer-email,
+.footer-address{
+    color: var(--white);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+    100%{
+        transform:translateY(0);
+    }
+}
+/* =========================
+   TABLETS (768px and below)
+========================= */
+
+@media screen and (max-width: 768px){
+
+    .navbar{
+        padding:15px 5%;
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .nav-links{
+        gap:15px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .banner-headding{
+        font-size:40px;
+    }
+
+    .banner-caption{
+        font-size:20px;
+    }
+
+    .banner-content{
+        padding:25px;
+        width:90%;
+    }
+
+    .gift-heading,
+    .follow-heading{
+        font-size:36px;
+    }
+
+    .gift-img{
+        width:250px;
+        margin-top:20px;
+    }
+
+    .menu-item-card{
+        margin-bottom:20px;
+    }
+}
+
+/* =========================
+   MOBILE (576px and below)
+========================= */
+
+@media screen and (max-width: 576px){
+
+    .food-munch-logo{
+        width:60px;
+        height:60px;
+    }
+
+    .navbar{
+        padding:10px;
+    }
+
+    .nav-links{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+
+    .banner-headding{
+        font-size:30px;
+        line-height:1.3;
+    }
+
+    .banner-caption{
+        font-size:18px;
+    }
+
+    .custom-button,
+    .custom-outline-button{
+        width:120px;
+        height:45px;
+        font-size:14px;
+        margin:5px;
+    }
+
+    .menu-section-heading,
+    .wcu-section-headding,
+    .delivery-and-payment-section-heading,
+    .healthy-food-section-headding,
+    .gift-heading,
+    .follow-heading{
+        font-size:28px;
+        text-align:center;
+    }
+
+    .healthy-food-section-img,
+    .delivery-and-payment-section-img,
+    .gift-img{
+        width:100%;
+        max-width:250px;
+        display:block;
+        margin:auto;
+    }
+
+    .social-icons{
+        flex-wrap:wrap;
+    }
+
+    .icon-box{
+        width:70px;
+        height:70px;
+        font-size:28px;
+    }
+
+    .footer-logo{
+        width:80px;
+    }
+
+    .footer-email,
+    .footer-address{
+        font-size:14px;
+        text-align:center;
+    }
+}
+
+/* =========================
+   LARGE DESKTOP (1200px+)
+========================= */
+
+@media screen and (min-width: 1200px){
+
+    .banner-headding{
+        font-size:70px;
+    }
+
+    .banner-caption{
+        font-size:28px;
+    }
+
+    .gift-heading,
+    .follow-heading{
+        font-size:50px;
+    }
+}
+
+#menu-toggle{
+    display:none;
+}
+
+.menu-icon{
+    display:none;
+    font-size:30px;
+    cursor:pointer;
+    color:#D4AF37;
+}
+
+/* Responsive Navbar */
+
+@media screen and (min-width:400px) and (max-width:900px){
+
+    .menu-icon{
+        display:flex;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:100%;
+        right:20px;
+        width:250px;
+        background:white;
+        display:none;
+        flex-direction:column;
+        gap:15px;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 5px 20px rgba(0,0,0,0.15);
+        z-index:1000;
+    }
+
+    #menu-toggle:checked ~ .nav-links{
+        display:flex;
+    }
+}
